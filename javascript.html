@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Portal</title>
+</head>
+<body>
+  <h2>Grade Program</h2>
+  <p id="result"></p>
+
+  <script>
+    
+    var name = prompt("Enter student name:");
+    var id = prompt("Enter student ID:");
+    var department = prompt("Enter department:");
+
+    var subject1 = Number(prompt("Enter score for subject English (0-100):"));
+    var subject2 = Number(prompt("Enter score for subject MAthematics (0-100):"));
+    var subject3 = Number(prompt("Enter score for subject programming (0-100):"));
+    var subject4 = Number(prompt("Enter score for subject COmputer Organization &amp Architecture (0-100):"));
+
+    
+    var total = subject1 + subject2 + subject3 + subject4;
+    var average = total / 4;
+
+    var grade;
+
+    if (average >= 90) {
+      grade = "A+";
+    } else if (average >= 85) {
+      grade = "A";
+    } else if (average >= 80) {
+      grade = "A-";
+    } else if (average >= 75) {
+      grade = "B+";
+    } else if (average >= 70) {
+      grade = "B";
+    } else if (average >= 65) {
+      grade = "B-";
+    } else if (average >= 60) {
+      grade = "C+";
+    } else if (average >= 50) {
+      grade = "C";
+    } else if (average >= 45) {
+      grade = "D";
+    } else {
+      grade = "F";
+    }
+
+    var status;
+    if (average >= 50) {
+      status = "Pass";
+    } else {
+      status = "Fail";
+    }
+
+    document.getElementById("result").innerHTML =
+      "Name: " + name + "<br>" +
+      "ID: " + id + "<br>" +
+      "Department: " + department + "<br>" +
+      "Total: " + total + "<br>" +
+      "Average: " + average.toFixed(2) + "<br>" +
+      "Grade: " + grade + "<br>" +
+      "Status: " + status;
+  </script>
+</body>
+</html>
